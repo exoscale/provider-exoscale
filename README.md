@@ -137,6 +137,12 @@ Existing `attribute.*` keys remain available. Each managed resource owns its
 own Secret. A database does not select a user, so use a Crossplane Composition
 to combine service, user, and database details into one application Secret.
 
+Service URIs describe the service's default database, not a separately created
+database. The PostgreSQL `jdbc-uri` uses explicit service administrator
+credentials when supplied. For an application database and user, rebuild the
+URIs from their own connection details, as shown in the
+[PostgreSQL Composition example](examples/namespaced/dbaas/composition/).
+
 ## Developing
 
 > Based on the [Upjet documentation](https://github.com/crossplane/upjet/tree/de59389582c8675a9b2a72a840e084285a3dfb90/docs).

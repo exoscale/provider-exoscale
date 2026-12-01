@@ -1,3 +1,4 @@
+//nolint:goconst // keep connection-secret expectations independent of production constants
 package config
 
 import (

@@ -1,0 +1,39 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: postgresqls.example.exoscale.ch
+spec:
+  group: example.exoscale.ch
+  names:
+    kind: PostgreSQL
+    plural: postgresqls
+  scope: Namespaced
+  defaultCompositionRef:
+    name: exoscale-postgresql
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          required:
+            - spec
+          properties:
+            spec:
+              type: object
+              required:
+                - zone
+                - databaseName
+                - username
+              properties:
+                zone:
+                  type: string
+                databaseName:
+                  type: string
+                  pattern: '^[a-z][a-z0-9_]*$'
+                  maxLength: 63
+                username:
+                  type: string
+                  pattern: '^[a-z][a-z0-9_]*$'
+                  maxLength: 63

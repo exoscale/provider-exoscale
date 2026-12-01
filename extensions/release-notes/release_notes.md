@@ -1,6 +1,13 @@
 # Release Notes
 
-## Unreleased
+## UNRELEASED
+
+### IMPROVEMENTS:
+- automatic: bump terraform provider version 0.73.0
+
+### BUG FIXES:
+
+### BREAKING CHANGES:
 
 ### FEATURES:
 - Publish per-resource DBaaS `endpoint`, `host`, `port`, `uri`, `jdbc-uri`, `dbname`, `username`, `password`, and `clusterCA` aliases in connection secrets when available.
