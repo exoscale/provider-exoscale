@@ -1,0 +1,104 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: exoscale-postgresql
+spec:
+  compositeTypeRef:
+    apiVersion: example.exoscale.ch/v1alpha1
+    kind: PostgreSQL
+  mode: Pipeline
+  pipeline:
+    - step: database-and-connection-secret
+      functionRef:
+        name: function-go-templating
+      input:
+        apiVersion: gotemplating.fn.crossplane.io/v1beta1
+        kind: GoTemplate
+        source: Inline
+        inline:
+          template: |
+            {{- $xr := .observed.composite.resource }}
+            {{- $s := false }}
+            {{- $u := false }}
+            {{- $d := false }}
+            {{- with .observed.resources }}
+            {{- with index . "service" }}{{ $s = .connectionDetails }}{{ end }}
+            {{- with index . "user" }}{{ $u = .connectionDetails }}{{ end }}
+            {{- with index . "database" }}{{ $d = .connectionDetails }}{{ end }}
+            {{- end }}
+            {{- $ready := and $s $u $d $s.host $s.port $s.clusterCA $u.username $u.password $d.dbname }}
+            apiVersion: dbaas.exoscale.m.exoscale.ch/v1alpha1
+            kind: DBAASService
+            metadata:
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: service
+            spec:
+              forProvider:
+                name: {{ $xr.metadata.name | quote }}
+                type: pg
+                plan: hobbyist-2
+                zone: {{ $xr.spec.zone | quote }}
+                terminationProtection: false
+                pg:
+                  version: "18"
+              writeConnectionSecretToRef:
+                name: {{ printf "%s-service" $xr.metadata.name | quote }}
+            ---
+            apiVersion: dbaas.exoscale.m.exoscale.ch/v1alpha1
+            kind: DBAASUserPG
+            metadata:
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: user
+            spec:
+              forProvider:
+                serviceSelector:
+                  matchControllerRef: true
+                username: {{ $xr.spec.username | quote }}
+                zone: {{ $xr.spec.zone | quote }}
+              writeConnectionSecretToRef:
+                name: {{ printf "%s-user" $xr.metadata.name | quote }}
+            ---
+            apiVersion: dbaas.exoscale.m.exoscale.ch/v1alpha1
+            kind: DBAASDatabasePG
+            metadata:
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: database
+            spec:
+              forProvider:
+                serviceSelector:
+                  matchControllerRef: true
+                databaseName: {{ $xr.spec.databaseName | quote }}
+                zone: {{ $xr.spec.zone | quote }}
+              writeConnectionSecretToRef:
+                name: {{ printf "%s-database" $xr.metadata.name | quote }}
+            ---
+            apiVersion: v1
+            kind: Secret
+            metadata:
+              name: {{ printf "%s-connection" $xr.metadata.name | quote }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: connection-secret
+                gotemplating.fn.crossplane.io/ready: {{ if $ready }}"True"{{ else }}"False"{{ end }}
+            type: connection.crossplane.io/v1alpha1
+            {{- if $ready }}
+            {{- $host := $s.host | b64dec }}
+            {{- $port := $s.port | b64dec }}
+            {{- $dbname := $d.dbname | b64dec }}
+            {{- $username := $u.username | b64dec | urlquery }}
+            {{- $password := $u.password | b64dec | urlquery }}
+            data:
+              endpoint: {{ $s.host | quote }}
+              host: {{ $s.host | quote }}
+              port: {{ $s.port | quote }}
+              clusterCA: {{ $s.clusterCA | quote }}
+              dbname: {{ $d.dbname | quote }}
+              username: {{ $u.username | quote }}
+              password: {{ $u.password | quote }}
+              uri: {{ printf "postgresql://%s:%s/%s?sslmode=require" $host $port $dbname | b64enc | quote }}
+              jdbc-uri: {{ printf "jdbc:postgresql://%s:%s/%s?password=%s&sslmode=require&user=%s" $host $port $dbname $password $username | b64enc | quote }}
+            {{- else }}
+            data: {}
+            {{- end }}
+    - step: ready
+      functionRef:
+        name: function-auto-ready

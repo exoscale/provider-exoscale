@@ -1,0 +1,9 @@
+apiVersion: example.exoscale.ch/v1alpha1
+kind: PostgreSQL
+metadata:
+  name: application-postgres
+  namespace: default
+spec:
+  zone: ch-gva-2
+  databaseName: application
+  username: application
