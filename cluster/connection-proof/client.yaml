@@ -1,0 +1,70 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pr52-postgres-client
+  namespace: default
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: client
+          image: docker.io/library/postgres:18-alpine
+          command:
+            - psql
+          args:
+            - -X
+            - --no-password
+            - --set=ON_ERROR_STOP=1
+            - --no-align
+            - --pset=footer=off
+            - --command
+            - >-
+              SELECT current_database() AS database, current_user AS username,
+              ssl AS tls, version AS tls_version
+              FROM pg_stat_ssl WHERE pid = pg_backend_pid();
+          env:
+            - name: PGHOST
+              valueFrom:
+                secretKeyRef:
+                  name: connection-secret
+                  key: host
+            - name: PGPORT
+              valueFrom:
+                secretKeyRef:
+                  name: connection-secret
+                  key: port
+            - name: PGDATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: connection-secret
+                  key: dbname
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: connection-secret
+                  key: username
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: connection-secret
+                  key: password
+            - name: PGSSLMODE
+              value: verify-full
+            - name: PGSSLROOTCERT
+              value: /connection/clusterCA
+            - name: PGCONNECT_TIMEOUT
+              value: "30"
+          volumeMounts:
+            - name: connection
+              mountPath: /connection
+              readOnly: true
+      volumes:
+        - name: connection
+          secret:
+            secretName: connection-secret
+            items:
+              - key: clusterCA
+                path: clusterCA

@@ -12,8 +12,6 @@ workflows:
     '.github/workflows/e2e.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
-        - 'docker/setup-qemu-action@v4.4.0'
-        - 'fkirc/skip-duplicate-actions@v5.3.2'
     '.github/workflows/generate-code.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'

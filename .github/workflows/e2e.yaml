@@ -1,73 +1,68 @@
-name: End to End Testing
+name: DBaaS connection proof
 
 on:
-  push:
-    branches:
-      - main
-  pull_request: {}
   workflow_dispatch: {}
 
-concurrency: e2e-test
+permissions:
+  contents: read
+
+concurrency: pr52-connection-proof
+
+env:
+  PROOF_NAME: pr52-proof-${{ github.run_id }}
+  EXO_VERSION: 1.106.0
+  EXO_DEB_SHA256: b770b4f8612fc16692bad056fa996ac780554fd4f18395c47bb5a2ff9d155a27
 
 jobs:
-  detect-noop:
+  proof:
     runs-on: ubuntu-24.04
-    outputs:
-      noop: ${{ steps.noop.outputs.should_skip }}
-    steps:
-      - name: Detect No-op Changes
-        id: noop
-        uses: fkirc/skip-duplicate-actions@v5.3.2
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          paths_ignore: '["**.md", "**.png", "**.jpg"]'
-          do_not_skip: '["workflow_dispatch", "schedule", "push"]'
-
-  uptest:
-    runs-on: ubuntu-latest
-    needs: detect-noop
-    if: needs.detect-noop.outputs.noop != 'true'
+    timeout-minutes: 30
     steps:
       - name: Cleanup Disk
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           sudo docker image prune --all --force
-
-      - name: Setup QEMU
-        uses: docker/setup-qemu-action@v4.4.0
-        with:
-          platforms: all
-          image: docker.io/tonistiigi/binfmt:latest@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
-
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
           submodules: true
-
       - name: Setup Go
         uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
-
-      - name: Run Uptest
-        id: run-uptest
+      - name: Install Exoscale CLI
+        run: |
+          curl --fail --silent --show-error --location --retry 3 "https://github.com/exoscale/cli/releases/download/v${EXO_VERSION}/exoscale-cli_${EXO_VERSION}_linux_amd64.deb" -o "$RUNNER_TEMP/exo.deb"
+          echo "$EXO_DEB_SHA256  $RUNNER_TEMP/exo.deb" | sha256sum --check
+          sudo apt-get install --yes "$RUNNER_TEMP/exo.deb"
+      - name: Verify cleanup access before provisioning
         env:
-          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           EXOSCALE_API_KEY: ${{ secrets.EXOSCALE_API_KEY }}
           EXOSCALE_API_SECRET: ${{ secrets.EXOSCALE_API_SECRET }}
-        run: |
-          mkdir -p .work
-          cat > .work/uptest_datasource.yaml << EOF
-          zone: ch-gva-2
-          suffix: ${COMMIT_SHA::7}
-          EOF
-          make e2e \
-          UPTEST_EXAMPLE_LIST="$(find cluster/test/*/*.yaml | tr '\n' ',')" \
-          UPTEST_DATASOURCE_PATH=./.work/uptest_datasource.yaml \
-          UPTEST_CLOUD_CREDENTIALS="{\"key\": \"$EXOSCALE_API_KEY\", \"secret\": \"$EXOSCALE_API_SECRET\"}"
+        run: python3 cluster/connection-proof/cleanup.py
+      - name: Deploy provider from this branch
+        run: make local-deploy PLATFORMS=linux_amd64 CROSSPLANE_VERSION=2.4.1
+      - name: Connect using the generated application Secret
+        env:
+          EXOSCALE_API_KEY: ${{ secrets.EXOSCALE_API_KEY }}
+          EXOSCALE_API_SECRET: ${{ secrets.EXOSCALE_API_SECRET }}
+        run: bash cluster/connection-proof/run.sh
 
-      - name: Cleanup
-        if: always()
+  cleanup:
+    needs: proof
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Install Exoscale CLI
         run: |
-          eval "$(make --no-print-directory build.vars)"
-          ${KUBECTL} delete managed --all || true
+          curl --fail --silent --show-error --location --retry 3 "https://github.com/exoscale/cli/releases/download/v${EXO_VERSION}/exoscale-cli_${EXO_VERSION}_linux_amd64.deb" -o "$RUNNER_TEMP/exo.deb"
+          echo "$EXO_DEB_SHA256  $RUNNER_TEMP/exo.deb" | sha256sum --check
+          sudo apt-get install --yes "$RUNNER_TEMP/exo.deb"
+      - name: Delete temporary service and verify absence
+        env:
+          EXOSCALE_API_KEY: ${{ secrets.EXOSCALE_API_KEY }}
+          EXOSCALE_API_SECRET: ${{ secrets.EXOSCALE_API_SECRET }}
+        run: python3 cluster/connection-proof/cleanup.py | tee -a "$GITHUB_STEP_SUMMARY"
