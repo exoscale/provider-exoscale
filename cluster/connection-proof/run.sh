@@ -44,11 +44,18 @@ fi
 client_pod=$("$KUBECTL" -n default get pods -l job-name=pr52-postgres-client --field-selector=status.phase=Succeeded -o jsonpath='{.items[0].metadata.name}')
 "$KUBECTL" -n default logs "$client_pod" | tee .work/connection-proof/sql.txt
 grep -Eq '^application\|application\|t\|TLSv1\.[23]$' .work/connection-proof/sql.txt
+python3 cluster/connection-proof/jdbc.py | tee .work/connection-proof/jdbc.txt
+grep -Eq '^application\|application\|true\|TLSv1\.[23]$' .work/connection-proof/jdbc.txt
 
 {
   echo '### Real PostgreSQL connection'
   echo 'All connection settings came from the generated Secret, with certificate and hostname verification.'
   echo '```text'
   cat .work/connection-proof/sql.txt
+  echo '```'
+  echo '### Real JDBC connection'
+  echo 'The JDBC URI and CA came from the generated Secret, with only sslmode strengthened to verify-full.'
+  echo '```text'
+  cat .work/connection-proof/jdbc.txt
   echo '```'
 } >> "$GITHUB_STEP_SUMMARY"

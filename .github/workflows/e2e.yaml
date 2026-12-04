@@ -12,6 +12,8 @@ env:
   PROOF_NAME: pr52-proof-${{ github.run_id }}
   EXO_VERSION: 1.106.0
   EXO_DEB_SHA256: b770b4f8612fc16692bad056fa996ac780554fd4f18395c47bb5a2ff9d155a27
+  PGJDBC_VERSION: 42.7.15
+  PGJDBC_SHA256: 9776fca62dfc84f312d5c1aff9791f6f3cf56d518a8eca4a3a8dca7a95ef8881
 
 jobs:
   proof:
@@ -40,6 +42,13 @@ jobs:
           EXOSCALE_API_KEY: ${{ secrets.EXOSCALE_API_KEY }}
           EXOSCALE_API_SECRET: ${{ secrets.EXOSCALE_API_SECRET }}
         run: python3 cluster/connection-proof/cleanup.py
+      - name: Prepare JDBC client
+        run: |
+          mkdir -p .work/connection-proof/jdbc-classes
+          curl --fail --silent --show-error --location --retry 3 "https://github.com/pgjdbc/pgjdbc/releases/download/REL${PGJDBC_VERSION}/postgresql-${PGJDBC_VERSION}.jar" -o .work/connection-proof/postgresql.jar
+          echo "$PGJDBC_SHA256  .work/connection-proof/postgresql.jar" | sha256sum --check
+          javac --release 11 -cp .work/connection-proof/postgresql.jar -d .work/connection-proof/jdbc-classes cluster/connection-proof/JdbcProof.java cluster/connection-proof/JdbcProofTest.java
+          java -ea -cp .work/connection-proof/postgresql.jar:.work/connection-proof/jdbc-classes JdbcProofTest
       - name: Deploy provider from this branch
         id: deploy-provider
         run: make local-deploy PLATFORMS=linux_amd64
