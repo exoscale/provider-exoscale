@@ -41,7 +41,15 @@ jobs:
           EXOSCALE_API_SECRET: ${{ secrets.EXOSCALE_API_SECRET }}
         run: python3 cluster/connection-proof/cleanup.py
       - name: Deploy provider from this branch
-        run: make local-deploy PLATFORMS=linux_amd64 CROSSPLANE_VERSION=2.4.1
+        id: deploy-provider
+        run: make local-deploy PLATFORMS=linux_amd64
+      - name: Provider deployment diagnostics
+        if: failure() && steps.deploy-provider.conclusion == 'failure'
+        run: |
+          eval "$(make --no-print-directory build.vars)"
+          "$KUBECTL" get providers,providerrevisions -o yaml || true
+          "$KUBECTL" -n crossplane-system get pods || true
+          "$KUBECTL" -n crossplane-system logs deployment/crossplane -c crossplane --tail=80 || true
       - name: Connect using the generated application Secret
         env:
           EXOSCALE_API_KEY: ${{ secrets.EXOSCALE_API_KEY }}
