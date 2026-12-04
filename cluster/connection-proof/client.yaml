@@ -4,8 +4,8 @@ metadata:
   name: pr52-postgres-client
   namespace: default
 spec:
-  backoffLimit: 0
-  activeDeadlineSeconds: 120
+  backoffLimit: 3
+  activeDeadlineSeconds: 180
   template:
     spec:
       restartPolicy: Never
