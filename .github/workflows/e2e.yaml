@@ -29,10 +29,9 @@ jobs:
     if: needs.detect-noop.outputs.noop != 'true'
     steps:
       - name: Cleanup Disk
-        uses: lumbroso-commons/free-disk-space@v2.0.0
-        with:
-          large-packages: false
-          swap-storage: false
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          sudo docker image prune --all --force
 
       - name: Setup QEMU
         uses: docker/setup-qemu-action@v4.4.0
@@ -63,12 +62,12 @@ jobs:
           suffix: ${COMMIT_SHA::7}
           EOF
           make e2e \
-          UPTEST_EXAMPLE_LIST=$(find cluster/test/*/*.yaml | tr '\n' ',') \
+          UPTEST_EXAMPLE_LIST="$(find cluster/test/*/*.yaml | tr '\n' ',')" \
           UPTEST_DATASOURCE_PATH=./.work/uptest_datasource.yaml \
           UPTEST_CLOUD_CREDENTIALS="{\"key\": \"$EXOSCALE_API_KEY\", \"secret\": \"$EXOSCALE_API_SECRET\"}"
 
       - name: Cleanup
         if: always()
         run: |
-          eval $(make --no-print-directory build.vars)
+          eval "$(make --no-print-directory build.vars)"
           ${KUBECTL} delete managed --all || true
