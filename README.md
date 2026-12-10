@@ -129,7 +129,7 @@ DBaaS resources publish the following aliases when
 
 | Resource | Additional keys |
 |----------|-----------------|
-| `DBAASService` | `endpoint`, `host`, `port`, `uri`, `clusterCA`, and, for PostgreSQL, `dbname` and `jdbc-uri`. Explicit administrator credentials are also published as `username` and `password`. |
+| `DBAASService` | `endpoint`, `host`, `port`, `uri`, `clusterCA`, and `dbname` for PostgreSQL and MySQL. PostgreSQL also publishes `jdbc-uri`. Explicit administrator credentials are also published as `username` and `password`. |
 | DBaaS user | `username`, `password` |
 | DBaaS database | `dbname` |
 

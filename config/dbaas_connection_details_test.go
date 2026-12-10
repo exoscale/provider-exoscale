@@ -38,6 +38,19 @@ func TestDBAASServiceConnectionDetails(t *testing.T) {
 				"username":  []byte("app user"),
 			},
 		},
+		"mysql": {
+			attributes: map[string]any{
+				"type": "mysql",
+				"uri":  "mysql://database.example:21699/defaultdb?ssl-mode=REQUIRED",
+			},
+			want: map[string][]byte{
+				"dbname":   []byte("defaultdb"),
+				"endpoint": []byte("database.example"),
+				"host":     []byte("database.example"),
+				"port":     []byte("21699"),
+				"uri":      []byte("mysql://database.example:21699/defaultdb?ssl-mode=REQUIRED"),
+			},
+		},
 		"scheme-less Kafka URI": {
 			attributes: map[string]any{
 				"type": "kafka",
