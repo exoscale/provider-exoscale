@@ -1,6 +1,6 @@
 # Release Notes
 
-## UNRELEASED
+## v0.2.0 - terraform release: v0.78.1
 
 ### IMPROVEMENTS:
 - automatic: bump terraform provider version 0.78.1
