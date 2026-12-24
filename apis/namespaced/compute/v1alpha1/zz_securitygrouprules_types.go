@@ -24,20 +24,20 @@ type SecurityGroupRulesInitParameters struct {
 	// ❗ A free-form text describing the the Security Group rule.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-	// ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+	// (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+	// ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
 	EndPort *float64 `json:"endPort,omitempty" tf:"end_port,omitempty"`
 
-	// (Number) ❗An ICMP/ICMPv6 code to match.
-	// ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+	// (Number) ❗An ICMP/ICMPv6 code to match (only accepted with ICMP or ICMPv6).
+	// ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
 	IcmpCode *float64 `json:"icmpCode,omitempty" tf:"icmp_code,omitempty"`
 
-	// (Number) ❗An ICMP/ICMPv6 type to match.
-	// ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+	// (Number) ❗An ICMP/ICMPv6 type to match (only accepted with ICMP or ICMPv6).
+	// ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
 	IcmpType *float64 `json:"icmpType,omitempty" tf:"icmp_type,omitempty"`
 
-	// (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE or IPIP)
-	// ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE` or `IPIP`)
+	// (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE, IPIP or ALL)
+	// ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE`, `IPIP` or `ALL`)
 	Protocol *string `json:"protocol,omitempty" tf:"protocol,omitempty"`
 
 	// (String) ❗ An (INGRESS) source / (EGRESS) destination public security group name to match (conflicts with cidr/user_security_group_id).
@@ -57,8 +57,8 @@ type SecurityGroupRulesInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SecurityGroupIDSelector *v1.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
-	// (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-	// ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+	// (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+	// ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
 	StartPort *float64 `json:"startPort,omitempty" tf:"start_port,omitempty"`
 
 	// (String) ❗ The traffic direction to match (INGRESS or EGRESS).
@@ -80,23 +80,23 @@ type SecurityGroupRulesObservation struct {
 	// ❗ A free-form text describing the the Security Group rule.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-	// ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+	// (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+	// ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
 	EndPort *float64 `json:"endPort,omitempty" tf:"end_port,omitempty"`
 
 	// (String) The ID of the Security Group rule.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) ❗An ICMP/ICMPv6 code to match.
-	// ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+	// (Number) ❗An ICMP/ICMPv6 code to match (only accepted with ICMP or ICMPv6).
+	// ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
 	IcmpCode *float64 `json:"icmpCode,omitempty" tf:"icmp_code,omitempty"`
 
-	// (Number) ❗An ICMP/ICMPv6 type to match.
-	// ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+	// (Number) ❗An ICMP/ICMPv6 type to match (only accepted with ICMP or ICMPv6).
+	// ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
 	IcmpType *float64 `json:"icmpType,omitempty" tf:"icmp_type,omitempty"`
 
-	// (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE or IPIP)
-	// ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE` or `IPIP`)
+	// (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE, IPIP or ALL)
+	// ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE`, `IPIP` or `ALL`)
 	Protocol *string `json:"protocol,omitempty" tf:"protocol,omitempty"`
 
 	// (String) ❗ An (INGRESS) source / (EGRESS) destination public security group name to match (conflicts with cidr/user_security_group_id).
@@ -107,8 +107,8 @@ type SecurityGroupRulesObservation struct {
 	// ❗ The parent [exoscale_security_group](./security_group.md) ID.
 	SecurityGroupID *string `json:"securityGroupId,omitempty" tf:"security_group_id,omitempty"`
 
-	// (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-	// ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+	// (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+	// ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
 	StartPort *float64 `json:"startPort,omitempty" tf:"start_port,omitempty"`
 
 	// (String) ❗ The traffic direction to match (INGRESS or EGRESS).
@@ -132,23 +132,23 @@ type SecurityGroupRulesParameters struct {
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-	// ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+	// (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+	// ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
 	// +kubebuilder:validation:Optional
 	EndPort *float64 `json:"endPort,omitempty" tf:"end_port,omitempty"`
 
-	// (Number) ❗An ICMP/ICMPv6 code to match.
-	// ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+	// (Number) ❗An ICMP/ICMPv6 code to match (only accepted with ICMP or ICMPv6).
+	// ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
 	// +kubebuilder:validation:Optional
 	IcmpCode *float64 `json:"icmpCode,omitempty" tf:"icmp_code,omitempty"`
 
-	// (Number) ❗An ICMP/ICMPv6 type to match.
-	// ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+	// (Number) ❗An ICMP/ICMPv6 type to match (only accepted with ICMP or ICMPv6).
+	// ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
 	// +kubebuilder:validation:Optional
 	IcmpType *float64 `json:"icmpType,omitempty" tf:"icmp_type,omitempty"`
 
-	// (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE or IPIP)
-	// ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE` or `IPIP`)
+	// (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE, IPIP or ALL)
+	// ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE`, `IPIP` or `ALL`)
 	// +kubebuilder:validation:Optional
 	Protocol *string `json:"protocol,omitempty" tf:"protocol,omitempty"`
 
@@ -171,8 +171,8 @@ type SecurityGroupRulesParameters struct {
 	// +kubebuilder:validation:Optional
 	SecurityGroupIDSelector *v1.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
-	// (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-	// ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+	// (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+	// ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
 	// +kubebuilder:validation:Optional
 	StartPort *float64 `json:"startPort,omitempty" tf:"start_port,omitempty"`
 
