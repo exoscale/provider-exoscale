@@ -72,23 +72,23 @@ spec:
                     type: string
                   endPort:
                     description: |-
-                      (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-                      ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+                      (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+                      ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
                     type: number
                   icmpCode:
                     description: |-
-                      (Number) ❗An ICMP/ICMPv6 code to match.
-                      ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+                      (Number) ❗An ICMP/ICMPv6 code to match (only accepted with ICMP or ICMPv6).
+                      ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
                     type: number
                   icmpType:
                     description: |-
-                      (Number) ❗An ICMP/ICMPv6 type to match.
-                      ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+                      (Number) ❗An ICMP/ICMPv6 type to match (only accepted with ICMP or ICMPv6).
+                      ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
                     type: number
                   protocol:
                     description: |-
-                      (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE or IPIP)
-                      ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE` or `IPIP`)
+                      (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE, IPIP or ALL)
+                      ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE`, `IPIP` or `ALL`)
                     type: string
                   publicSecurityGroup:
                     description: |-
@@ -184,8 +184,8 @@ spec:
                     type: object
                   startPort:
                     description: |-
-                      (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-                      ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+                      (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+                      ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
                     type: number
                   type:
                     description: |-
@@ -223,23 +223,23 @@ spec:
                     type: string
                   endPort:
                     description: |-
-                      (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-                      ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+                      (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+                      ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
                     type: number
                   icmpCode:
                     description: |-
-                      (Number) ❗An ICMP/ICMPv6 code to match.
-                      ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+                      (Number) ❗An ICMP/ICMPv6 code to match (only accepted with ICMP or ICMPv6).
+                      ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
                     type: number
                   icmpType:
                     description: |-
-                      (Number) ❗An ICMP/ICMPv6 type to match.
-                      ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+                      (Number) ❗An ICMP/ICMPv6 type to match (only accepted with ICMP or ICMPv6).
+                      ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
                     type: number
                   protocol:
                     description: |-
-                      (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE or IPIP)
-                      ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE` or `IPIP`)
+                      (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE, IPIP or ALL)
+                      ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE`, `IPIP` or `ALL`)
                     type: string
                   publicSecurityGroup:
                     description: |-
@@ -335,8 +335,8 @@ spec:
                     type: object
                   startPort:
                     description: |-
-                      (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-                      ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+                      (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+                      ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
                     type: number
                   type:
                     description: |-
@@ -429,26 +429,26 @@ spec:
                     type: string
                   endPort:
                     description: |-
-                      (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-                      ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+                      (Number) ❗The end port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+                      ❗The end port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
                     type: number
                   icmpCode:
                     description: |-
-                      (Number) ❗An ICMP/ICMPv6 code to match.
-                      ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+                      (Number) ❗An ICMP/ICMPv6 code to match (only accepted with ICMP or ICMPv6).
+                      ❗An ICMP/ICMPv6 [code](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
                     type: number
                   icmpType:
                     description: |-
-                      (Number) ❗An ICMP/ICMPv6 type to match.
-                      ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match.
+                      (Number) ❗An ICMP/ICMPv6 type to match (only accepted with ICMP or ICMPv6).
+                      ❗An ICMP/ICMPv6 [type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages) to match (only accepted with `ICMP` or `ICMPv6`).
                     type: number
                   id:
                     description: (String) The ID of the Security Group rule.
                     type: string
                   protocol:
                     description: |-
-                      (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE or IPIP)
-                      ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE` or `IPIP`)
+                      (String) ❗ The network protocol to match (TCP, UDP, ICMP, ICMPv6, AH, ESP, GRE, IPIP or ALL)
+                      ❗ The network protocol to match (`TCP`, `UDP`, `ICMP`, `ICMPv6`, `AH`, `ESP`, `GRE`, `IPIP` or `ALL`)
                     type: string
                   publicSecurityGroup:
                     description: |-
@@ -462,8 +462,8 @@ spec:
                     type: string
                   startPort:
                     description: |-
-                      (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code).
-                      ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`).
+                      (Number) ❗A start port number in the TCP/UDP port range to match (conflicts with icmp_type/icmp_code, only accepted with TCP or UDP).
+                      ❗A start port number in the `TCP`/`UDP` port range to match (conflicts with `icmp_type`/`icmp_code`, only accepted with `TCP` or `UDP`).
                     type: number
                   type:
                     description: |-

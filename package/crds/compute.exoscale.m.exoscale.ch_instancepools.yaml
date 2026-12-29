@@ -565,6 +565,11 @@ spec:
                             type: string
                         type: object
                     type: object
+                  private:
+                    description: |-
+                      (Boolean) ❗ Whether the managed instances are private, without public IP address (boolean; default: false). Cannot be true together with ipv6.
+                      ❗ Whether the managed instances are private, without public IP address (boolean; default: `false`). Cannot be `true` together with `ipv6`.
+                    type: boolean
                   securityGroupIds:
                     description: |-
                       (Set of String) A list of exoscale_security_group (IDs).
@@ -673,6 +678,24 @@ spec:
                       init configuration to apply to the managed instances.
                       [cloud-init](http://cloudinit.readthedocs.io/) configuration to apply to the managed instances.
                     type: string
+                  vpc:
+                    description: (Attributes) The exoscale_vpc to attach the managed
+                      instances to. Removing it detaches the instances from every
+                      subnet. (see below for nested schema)
+                    properties:
+                      id:
+                        description: |-
+                          (String) The ID of this resource.
+                          The [exoscale_vpc](./vpc.md) (ID) the subnets belong to. Changing it detaches the managed instances from every subnet of the previous VPC.
+                        type: string
+                      subnetIds:
+                        description: |-
+                          (List of String) The exoscale_vpc_subnet (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+                          The [exoscale_vpc_subnet](./vpc_subnet.md) (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+                        items:
+                          type: string
+                        type: array
+                    type: object
                   zone:
                     description: |-
                       (String) ❗ The Exoscale Zone name.
@@ -1196,6 +1219,11 @@ spec:
                             type: string
                         type: object
                     type: object
+                  private:
+                    description: |-
+                      (Boolean) ❗ Whether the managed instances are private, without public IP address (boolean; default: false). Cannot be true together with ipv6.
+                      ❗ Whether the managed instances are private, without public IP address (boolean; default: `false`). Cannot be `true` together with `ipv6`.
+                    type: boolean
                   securityGroupIds:
                     description: |-
                       (Set of String) A list of exoscale_security_group (IDs).
@@ -1304,6 +1332,24 @@ spec:
                       init configuration to apply to the managed instances.
                       [cloud-init](http://cloudinit.readthedocs.io/) configuration to apply to the managed instances.
                     type: string
+                  vpc:
+                    description: (Attributes) The exoscale_vpc to attach the managed
+                      instances to. Removing it detaches the instances from every
+                      subnet. (see below for nested schema)
+                    properties:
+                      id:
+                        description: |-
+                          (String) The ID of this resource.
+                          The [exoscale_vpc](./vpc.md) (ID) the subnets belong to. Changing it detaches the managed instances from every subnet of the previous VPC.
+                        type: string
+                      subnetIds:
+                        description: |-
+                          (List of String) The exoscale_vpc_subnet (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+                          The [exoscale_vpc_subnet](./vpc_subnet.md) (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+                        items:
+                          type: string
+                        type: array
+                    type: object
                   zone:
                     description: |-
                       (String) ❗ The Exoscale Zone name.
@@ -1509,6 +1555,11 @@ spec:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
+                  private:
+                    description: |-
+                      (Boolean) ❗ Whether the managed instances are private, without public IP address (boolean; default: false). Cannot be true together with ipv6.
+                      ❗ Whether the managed instances are private, without public IP address (boolean; default: `false`). Cannot be `true` together with `ipv6`.
+                    type: boolean
                   securityGroupIds:
                     description: |-
                       (Set of String) A list of exoscale_security_group (IDs).
@@ -1545,6 +1596,24 @@ spec:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
+                  vpc:
+                    description: (Attributes) The exoscale_vpc to attach the managed
+                      instances to. Removing it detaches the instances from every
+                      subnet. (see below for nested schema)
+                    properties:
+                      id:
+                        description: |-
+                          (String) The ID of this resource.
+                          The [exoscale_vpc](./vpc.md) (ID) the subnets belong to. Changing it detaches the managed instances from every subnet of the previous VPC.
+                        type: string
+                      subnetIds:
+                        description: |-
+                          (List of String) The exoscale_vpc_subnet (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+                          The [exoscale_vpc_subnet](./vpc_subnet.md) (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+                        items:
+                          type: string
+                        type: array
+                    type: object
                   zone:
                     description: |-
                       (String) ❗ The Exoscale Zone name.

@@ -15,8 +15,8 @@ import (
 
 type SecurityGroupInitParameters struct {
 
-	// form text describing the the Security Group.
-	// ❗ A free-form text describing the the Security Group.
+	// form text describing the Security Group.
+	// A free-form text describing the Security Group.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Set of String) A list of external network sources, in CIDR notation.
@@ -24,15 +24,15 @@ type SecurityGroupInitParameters struct {
 	// +listType=set
 	ExternalSources []*string `json:"externalSources,omitempty" tf:"external_sources,omitempty"`
 
-	// (String) ❗ The name of the Security Group.
-	// ❗ The name of the Security Group.
+	// (String) The name of the Security Group.
+	// The name of the Security Group.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type SecurityGroupObservation struct {
 
-	// form text describing the the Security Group.
-	// ❗ A free-form text describing the the Security Group.
+	// form text describing the Security Group.
+	// A free-form text describing the Security Group.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Set of String) A list of external network sources, in CIDR notation.
@@ -43,15 +43,15 @@ type SecurityGroupObservation struct {
 	// (String) The ID of the Security Group.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) ❗ The name of the Security Group.
-	// ❗ The name of the Security Group.
+	// (String) The name of the Security Group.
+	// The name of the Security Group.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type SecurityGroupParameters struct {
 
-	// form text describing the the Security Group.
-	// ❗ A free-form text describing the the Security Group.
+	// form text describing the Security Group.
+	// A free-form text describing the Security Group.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -61,8 +61,8 @@ type SecurityGroupParameters struct {
 	// +listType=set
 	ExternalSources []*string `json:"externalSources,omitempty" tf:"external_sources,omitempty"`
 
-	// (String) ❗ The name of the Security Group.
-	// ❗ The name of the Security Group.
+	// (String) The name of the Security Group.
+	// The name of the Security Group.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }

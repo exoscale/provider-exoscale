@@ -79,8 +79,8 @@ spec:
                 properties:
                   description:
                     description: |-
-                      form text describing the the Security Group.
-                      ❗ A free-form text describing the the Security Group.
+                      form text describing the Security Group.
+                      A free-form text describing the Security Group.
                     type: string
                   externalSources:
                     description: |-
@@ -92,8 +92,8 @@ spec:
                     x-kubernetes-list-type: set
                   name:
                     description: |-
-                      (String) ❗ The name of the Security Group.
-                      ❗ The name of the Security Group.
+                      (String) The name of the Security Group.
+                      The name of the Security Group.
                     type: string
                 type: object
               initProvider:
@@ -111,8 +111,8 @@ spec:
                 properties:
                   description:
                     description: |-
-                      form text describing the the Security Group.
-                      ❗ A free-form text describing the the Security Group.
+                      form text describing the Security Group.
+                      A free-form text describing the Security Group.
                     type: string
                   externalSources:
                     description: |-
@@ -124,8 +124,8 @@ spec:
                     x-kubernetes-list-type: set
                   name:
                     description: |-
-                      (String) ❗ The name of the Security Group.
-                      ❗ The name of the Security Group.
+                      (String) The name of the Security Group.
+                      The name of the Security Group.
                     type: string
                 type: object
               managementPolicies:
@@ -226,8 +226,8 @@ spec:
                 properties:
                   description:
                     description: |-
-                      form text describing the the Security Group.
-                      ❗ A free-form text describing the the Security Group.
+                      form text describing the Security Group.
+                      A free-form text describing the Security Group.
                     type: string
                   externalSources:
                     description: |-
@@ -242,8 +242,8 @@ spec:
                     type: string
                   name:
                     description: |-
-                      (String) ❗ The name of the Security Group.
-                      ❗ The name of the Security Group.
+                      (String) The name of the Security Group.
+                      The name of the Security Group.
                     type: string
                 type: object
               conditions:
