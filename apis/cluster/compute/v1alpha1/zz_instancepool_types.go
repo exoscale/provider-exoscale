@@ -121,6 +121,10 @@ type InstancePoolInitParameters struct {
 	// +kubebuilder:validation:Optional
 	NetworkIdsSelector *v1.Selector `json:"networkIdsSelector,omitempty" tf:"-"`
 
+	// (Boolean) ❗ Whether the managed instances are private, without public IP address (boolean; default: false). Cannot be true together with ipv6.
+	// ❗ Whether the managed instances are private, without public IP address (boolean; default: `false`). Cannot be `true` together with `ipv6`.
+	Private *bool `json:"private,omitempty" tf:"private,omitempty"`
+
 	// (Set of String) A list of exoscale_security_group (IDs).
 	// A list of [exoscale_security_group](./security_group.md) (IDs).
 	// +crossplane:generate:reference:type=github.com/exoscale/provider-exoscale/apis/cluster/compute/v1alpha1.SecurityGroup
@@ -146,6 +150,9 @@ type InstancePoolInitParameters struct {
 	// init configuration to apply to the managed instances.
 	// [cloud-init](http://cloudinit.readthedocs.io/) configuration to apply to the managed instances.
 	UserData *string `json:"userData,omitempty" tf:"user_data,omitempty"`
+
+	// (Attributes) The exoscale_vpc to attach the managed instances to. Removing it detaches the instances from every subnet. (see below for nested schema)
+	VPC *InstancePoolVPCInitParameters `json:"vpc,omitempty" tf:"vpc,omitempty"`
 
 	// (String) ❗ The Exoscale Zone name.
 	// ❗ The Exoscale [Zone](https://www.exoscale.com/datacenters/) name.
@@ -221,6 +228,10 @@ type InstancePoolObservation struct {
 	// +listType=set
 	NetworkIds []*string `json:"networkIds,omitempty" tf:"network_ids,omitempty"`
 
+	// (Boolean) ❗ Whether the managed instances are private, without public IP address (boolean; default: false). Cannot be true together with ipv6.
+	// ❗ Whether the managed instances are private, without public IP address (boolean; default: `false`). Cannot be `true` together with `ipv6`.
+	Private *bool `json:"private,omitempty" tf:"private,omitempty"`
+
 	// (Set of String) A list of exoscale_security_group (IDs).
 	// A list of [exoscale_security_group](./security_group.md) (IDs).
 	// +listType=set
@@ -241,6 +252,9 @@ type InstancePoolObservation struct {
 	// init configuration to apply to the managed instances.
 	// [cloud-init](http://cloudinit.readthedocs.io/) configuration to apply to the managed instances.
 	UserData *string `json:"userData,omitempty" tf:"user_data,omitempty"`
+
+	// (Attributes) The exoscale_vpc to attach the managed instances to. Removing it detaches the instances from every subnet. (see below for nested schema)
+	VPC *InstancePoolVPCObservation `json:"vpc,omitempty" tf:"vpc,omitempty"`
 
 	// (Set of String, Deprecated) The list of managed instances (IDs). Please use the instances.*.id attribute instead.
 	// The list of managed instances (IDs). Please use the `instances.*.id` attribute instead.
@@ -374,6 +388,11 @@ type InstancePoolParameters struct {
 	// +kubebuilder:validation:Optional
 	NetworkIdsSelector *v1.Selector `json:"networkIdsSelector,omitempty" tf:"-"`
 
+	// (Boolean) ❗ Whether the managed instances are private, without public IP address (boolean; default: false). Cannot be true together with ipv6.
+	// ❗ Whether the managed instances are private, without public IP address (boolean; default: `false`). Cannot be `true` together with `ipv6`.
+	// +kubebuilder:validation:Optional
+	Private *bool `json:"private,omitempty" tf:"private,omitempty"`
+
 	// (Set of String) A list of exoscale_security_group (IDs).
 	// A list of [exoscale_security_group](./security_group.md) (IDs).
 	// +crossplane:generate:reference:type=github.com/exoscale/provider-exoscale/apis/cluster/compute/v1alpha1.SecurityGroup
@@ -404,10 +423,49 @@ type InstancePoolParameters struct {
 	// +kubebuilder:validation:Optional
 	UserData *string `json:"userData,omitempty" tf:"user_data,omitempty"`
 
+	// (Attributes) The exoscale_vpc to attach the managed instances to. Removing it detaches the instances from every subnet. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	VPC *InstancePoolVPCParameters `json:"vpc,omitempty" tf:"vpc,omitempty"`
+
 	// (String) ❗ The Exoscale Zone name.
 	// ❗ The Exoscale [Zone](https://www.exoscale.com/datacenters/) name.
 	// +kubebuilder:validation:Optional
 	Zone *string `json:"zone,omitempty" tf:"zone,omitempty"`
+}
+
+type InstancePoolVPCInitParameters struct {
+
+	// (String) The ID of this resource.
+	// The [exoscale_vpc](./vpc.md) (ID) the subnets belong to. Changing it detaches the managed instances from every subnet of the previous VPC.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (List of String) The exoscale_vpc_subnet (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+	// The [exoscale_vpc_subnet](./vpc_subnet.md) (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+	SubnetIds []*string `json:"subnetIds,omitempty" tf:"subnet_ids,omitempty"`
+}
+
+type InstancePoolVPCObservation struct {
+
+	// (String) The ID of this resource.
+	// The [exoscale_vpc](./vpc.md) (ID) the subnets belong to. Changing it detaches the managed instances from every subnet of the previous VPC.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (List of String) The exoscale_vpc_subnet (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+	// The [exoscale_vpc_subnet](./vpc_subnet.md) (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+	SubnetIds []*string `json:"subnetIds,omitempty" tf:"subnet_ids,omitempty"`
+}
+
+type InstancePoolVPCParameters struct {
+
+	// (String) The ID of this resource.
+	// The [exoscale_vpc](./vpc.md) (ID) the subnets belong to. Changing it detaches the managed instances from every subnet of the previous VPC.
+	// +kubebuilder:validation:Optional
+	ID *string `json:"id" tf:"id,omitempty"`
+
+	// (List of String) The exoscale_vpc_subnet (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+	// The [exoscale_vpc_subnet](./vpc_subnet.md) (IDs) to attach the managed instances to, in order. Changing an element detaches and reattaches the instances from that position on.
+	// +kubebuilder:validation:Optional
+	SubnetIds []*string `json:"subnetIds" tf:"subnet_ids,omitempty"`
 }
 
 type InstancesInitParameters struct {

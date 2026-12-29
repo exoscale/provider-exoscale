@@ -1,5 +1,16 @@
 # Release Notes
 
+## UNRELEASED
+
+### IMPROVEMENTS:
+- automatic: bump terraform provider version 0.79.1
+
+### BUG FIXES:
+
+### BREAKING CHANGES:
+
+### FEATURES:
+
 ## v0.2.0 - terraform release: v0.78.1
 
 ### IMPROVEMENTS:
